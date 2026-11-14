@@ -37,11 +37,6 @@ export default function WhatsAppWidget() {
     setIsOpen((prev) => !prev);
   };
 
-  const handleClose = (e) => {
-    e.stopPropagation();
-    setIsOpen(false);
-  };
-
   return (
     <div
       ref={wrapperRef}
@@ -74,21 +69,6 @@ export default function WhatsAppWidget() {
           position: 'relative',
         }}
       >
-        <span
-          onClick={handleClose}
-          style={{
-            position: 'absolute',
-            top: 10,
-            right: 12,
-            color: 'rgba(255,255,255,0.5)',
-            fontSize: 13,
-            cursor: 'pointer',
-            zIndex: 1,
-          }}
-        >
-          ✕
-        </span>
-
         <div
           style={{
             background: 'linear-gradient(135deg, #128c7e, #25d366)',

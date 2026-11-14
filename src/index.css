@@ -757,18 +757,6 @@ body.menu-open { overflow: hidden; }
   pointer-events: all;
 }
 
-#wa-tooltip-close {
-  position: absolute;
-  top: 10px;
-  right: 12px;
-  color: rgba(255,255,255,0.5);
-  font-size: 13px;
-  cursor: pointer;
-  z-index: 1;
-  transition: color 0.15s;
-}
-#wa-tooltip-close:hover { color: #fff; }
-
 #wa-tooltip-header {
   background: linear-gradient(135deg, #128c7e, #25d366);
   padding: 16px 14px 14px;

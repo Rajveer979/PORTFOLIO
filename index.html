@@ -21,7 +21,6 @@
     <!-- WhatsApp Floating Button (restored original) -->
 <div id="wa-wrapper">
   <div id="wa-tooltip">
-    <span id="wa-tooltip-close">✕</span>
     <div id="wa-tooltip-header">
       <div id="wa-avatar">👨‍💻</div>
       <div>
@@ -51,7 +50,6 @@
     const wrapper  = document.getElementById('wa-wrapper');
     const btn      = document.getElementById('wa-btn');
     const tooltip  = document.getElementById('wa-tooltip');
-    const closeBtn = document.getElementById('wa-tooltip-close');
     const iconOpen = document.getElementById('wa-icon-open');
     const iconClose= document.getElementById('wa-icon-close');
 
@@ -86,11 +84,6 @@
         window.gtag('event', 'whatsapp_start', { source: 'floating_button', type: 'whatsapp' });
       }
       isOpen ? closeTooltip() : openTooltip();
-    });
-
-    closeBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      closeTooltip();
     });
 
     document.addEventListener('click', (e) => {
