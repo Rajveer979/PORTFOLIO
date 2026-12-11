@@ -97,10 +97,11 @@ export default function Certifications() {
                   href={cert.credential}
                   target="_blank"
                   rel="noopener noreferrer"
+                  download
                   onClick={() => trackEvent('certificate_view', { title: cert.title, issuer: cert.issuer })}
                   className="inline-flex items-center justify-center w-auto gap-2 rounded-xl bg-transparent text-[var(--accent)] font-semibold px-4 py-2 border border-[var(--accent-border)] hover:bg-[var(--accent-dim)] transition-all duration-300 text-[12px]"
                 >
-                  <FaExternalLinkAlt /> View Certificate
+                  <FaExternalLinkAlt /> Download Certificate
                 </a>
               </motion.div>
             );
