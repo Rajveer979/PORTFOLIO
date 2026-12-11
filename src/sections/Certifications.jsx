@@ -95,7 +95,6 @@ export default function Certifications() {
 
                 <a
                   href={cert.credential}
-                  target="_blank"
                   rel="noopener noreferrer"
                   download
                   onClick={() => trackEvent('certificate_view', { title: cert.title, issuer: cert.issuer })}
