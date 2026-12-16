@@ -1,46 +1,28 @@
-﻿import { motion } from 'framer-motion';
-import { FaCode, FaBrain, FaTools, FaPython, FaJs, FaHtml5, FaCss3Alt, FaJava, FaGitAlt, FaGithub } from 'react-icons/fa';
-import { SiC, SiGoogle, SiFastapi } from 'react-icons/si';
+import { motion } from 'framer-motion';
+import { Layout, Server, Brain } from 'lucide-react';
 
 const skillGroups = [
   {
-    title: 'Languages',
-    icon: FaCode,
-    skills: [
-      { name: 'Python', icon: FaPython },
-      { name: 'JavaScript', icon: FaJs },
-      { name: 'C', icon: SiC },
-      { name: 'Java', icon: FaJava },
-      { name: 'HTML5', icon: FaHtml5 },
-      { name: 'CSS3', icon: FaCss3Alt },
-    ],
+    title: 'Frontend',
+    icon: Layout,
+    skills: ['HTML', 'CSS', 'JavaScript', 'React', 'Next.js'],
   },
   {
-    title: 'AI & Computer Vision',
-    icon: FaBrain,
-    skills: [
-      { name: 'Google Gemini API', icon: SiGoogle },
-      { name: 'YOLOv8' },
-      { name: 'InsightFace' },
-      { name: 'Speech Recognition' },
-    ],
+    title: 'Backend & Database',
+    icon: Server,
+    skills: ['Node.js', 'Express', 'MongoDB'],
   },
   {
-    title: 'Frameworks & Tools',
-    icon: FaTools,
-    skills: [
-      { name: 'FastAPI', icon: SiFastapi },
-      { name: 'Tkinter' },
-      { name: 'Git', icon: FaGitAlt },
-      { name: 'GitHub', icon: FaGithub },
-    ],
+    title: 'AI & Programming',
+    icon: Brain,
+    skills: ['Python', 'Machine Learning'],
   },
 ];
 
 export default function Skills() {
   return (
-    <section id="skills" className="py-20 relative bg-[var(--bg-primary)]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="py-12 relative bg-[var(--bg-primary)]">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -50,56 +32,47 @@ export default function Skills() {
         >
           <h2 className="text-4xl font-bold mb-4 text-[var(--text-primary)] heading-glow">Skills</h2>
           <p className="text-lg text-[var(--text-secondary)]">
-            Practical technologies across software engineering, AI, and computer vision
+            Technologies I work with
           </p>
         </motion.div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-stretch">
           {skillGroups.map((group, groupIndex) => {
             const Icon = group.icon;
 
             return (
-              <motion.div
+              <motion.article
                 key={group.title}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: groupIndex * 0.08 }}
+                transition={{ duration: 0.5, delay: groupIndex * 0.1 }}
                 viewport={{ once: true }}
-                whileHover={{ rotateY: -10, rotateX: 6, y: -4, transition: { type: "spring", stiffness: 160, damping: 22, mass: 0.8 } }}
-                className="glass rounded-2xl p-6 shadow-lg glow-card hover-glow transform-3d"
+                whileHover={{ y: -6, rotateY: -8, rotateX: 6, transition: { type: "spring", stiffness: 170, damping: 22, mass: 0.8 } }}
+                className="glass rounded-2xl p-8 shadow-lg glow-card project-card transform-3d hover-glow flex flex-col"
               >
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-3 rounded-xl bg-white/5 border border-white/10">
-                    <Icon className="text-2xl text-[var(--accent)]" />
-                  </div>
+                <div className="flex items-center gap-3 mb-4">
+                  <Icon className="text-2xl text-[var(--accent)]" />
                   <h3 className="text-xl font-semibold text-[var(--text-primary)]">{group.title}</h3>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {group.skills.map((skill, index) => {
-                    const SkillIcon = skill.icon;
+                <div className="h-px bg-[var(--border-color)] mb-4" />
 
-                    return (
-                      <motion.div
-                        key={skill.name}
-                        initial={{ opacity: 0, y: 10 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.35, delay: index * 0.04 }}
-                        viewport={{ once: true }}
-                        whileHover={{ y: -2, scale: 1.03, borderColor: 'var(--accent)', boxShadow: '0 0 10px var(--accent-glow)', transition: { duration: 0.28, ease: "easeOut" } }}
-                        className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-[var(--text-secondary)] transition-all skill-chip"
-                      >
-                        {SkillIcon ? (
-                          <SkillIcon className="text-xl text-[var(--accent)]" />
-                        ) : (
-                          <span className="w-2 h-2 rounded-full bg-[var(--accent)]" />
-                        )}
-                        <span className="text-sm font-medium">{skill.name}</span>
-                      </motion.div>
-                    );
-                  })}
-                </div>
-              </motion.div>
+                <ul className="flex flex-wrap gap-2 mt-auto">
+                  {group.skills.map((skill, skillIndex) => (
+                    <motion.li
+                      key={skill}
+                      initial={{ opacity: 0, y: 10 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.35, delay: skillIndex * 0.03 }}
+                      viewport={{ once: true }}
+                      whileHover={{ y: -2, transition: { duration: 0.2 } }}
+                      className="skill-chip rounded-full border border-[var(--accent)] bg-white/5 px-4 py-2 text-sm font-medium text-[var(--accent)] hover:bg-[var(--accent-dim)]"
+                    >
+                      {skill}
+                    </motion.li>
+                  ))}
+                </ul>
+              </motion.article>
             );
           })}
         </div>
