@@ -1,14 +1,17 @@
-﻿import { motion } from 'framer-motion';
+﻿import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { FaAward, FaExternalLinkAlt, FaUniversity } from 'react-icons/fa';
 import { SiGoogle } from 'react-icons/si';
 import { trackEvent } from '../analytics/ga4';
+import CertificateModal from '../components/CertificateModal';
 
 const certifications = [
   {
     title: 'Design and Analysis of Algorithms',
     issuer: 'NPTEL, IIT Madras',
     date: '2024',
-    credential: '/certificates/nptel-algorithms.jpeg',
+    previewSrc: '/certificates/nptel-algorithms.jpeg',
+    downloadSrc: '/certificates/nptel-algorithms.jpeg',
     logo: FaUniversity,
     logoLabel: 'NPTEL / IIT Madras',
   },
@@ -16,7 +19,8 @@ const certifications = [
     title: 'Programming, Data Structures and Algorithms using Python',
     issuer: 'NPTEL, IIT Madras',
     date: '2024',
-    credential: '/certificates/nptel-programming-dsa-python.jpeg',
+    previewSrc: '/certificates/nptel-programming-dsa-python.jpeg',
+    downloadSrc: '/certificates/nptel-programming-dsa-python.jpeg',
     logo: FaUniversity,
     logoLabel: 'NPTEL / IIT Madras',
   },
@@ -24,7 +28,8 @@ const certifications = [
     title: 'Google AI Essentials',
     issuer: 'Google',
     date: '2024',
-    credential: '/certificates/google-ai-essentials-photo.png',
+    previewSrc: '/certificates/google-ai-essentials-photo.png',
+    downloadSrc: '/certificates/google-ai-essentials.pdf',
     logo: SiGoogle,
     logoLabel: 'Google',
   },
@@ -32,13 +37,17 @@ const certifications = [
     title: 'Introduction to Machine Learning',
     issuer: 'NPTEL, IIT Madras',
     date: '2026',
-    credential: '/certificates/nptel-introduction-to-machine-learning.pdf',
+    previewSrc: '/certificates/nptel-introduction-to-machine-learning.png',
+    downloadSrc: '/certificates/nptel-introduction-to-machine-learning.pdf',
     logo: FaUniversity,
     logoLabel: 'NPTEL / IIT Madras',
   },
 ];
 
 export default function Certifications() {
+  const [open, setOpen] = useState(false);
+  const [selected, setSelected] = useState(null);
+
   return (
     <section id="certifications" className="py-20 relative bg-[var(--bg-primary)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -93,20 +102,37 @@ export default function Certifications() {
 
                 <p className="text-[var(--text-secondary)] mb-6">{cert.issuer}</p>
 
-                <a
-                  href={cert.credential}
-                  rel="noopener noreferrer"
-                  download
-                  onClick={() => trackEvent('certificate_view', { title: cert.title, issuer: cert.issuer })}
-                  className="inline-flex items-center justify-center w-auto gap-2 rounded-xl bg-transparent text-[var(--accent)] font-semibold px-4 py-2 border border-[var(--accent-border)] hover:bg-[var(--accent-dim)] transition-all duration-300 text-[12px]"
-                >
-                  <FaExternalLinkAlt /> Download Certificate
-                </a>
+                <div className="flex gap-3 flex-wrap">
+                  <button
+                    onClick={() => { setSelected(cert); setOpen(true); trackEvent('certificate_view', { title: cert.title, issuer: cert.issuer, source: 'certifications' }); }}
+                    className="inline-flex items-center justify-center w-auto gap-2 rounded-xl bg-transparent text-[var(--accent)] font-semibold px-4 py-2 border border-[var(--accent-border)] hover:bg-[var(--accent-dim)] transition-all duration-300 text-[12px]"
+                  >
+                    <FaExternalLinkAlt /> View Certificate
+                  </button>
+                  <a
+                    href={cert.downloadSrc}
+                    download
+                    rel="noopener noreferrer"
+                    onClick={() => trackEvent('certificate_download', { title: cert.title, issuer: cert.issuer, source: 'certifications' })}
+                    className="inline-flex items-center justify-center w-auto gap-2 rounded-xl bg-[var(--accent)] text-[#07090f] font-semibold px-4 py-2 border border-[var(--accent)]/60 hover:bg-[var(--accent)]/90 transition-all duration-300 text-[12px]"
+                  >
+                    Download Certificate
+                  </a>
+                </div>
               </motion.div>
             );
           })}
         </motion.div>
       </div>
+
+      <CertificateModal
+        open={open}
+        setOpen={setOpen}
+        title={selected ? selected.title : 'Certificate'}
+        issuer={selected ? selected.issuer : ''}
+        previewSrc={selected ? selected.previewSrc : ''}
+        downloadSrc={selected ? selected.downloadSrc : ''}
+      />
     </section>
   );
 }
