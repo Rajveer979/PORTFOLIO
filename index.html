@@ -53,25 +53,55 @@
     const iconOpen = document.getElementById('wa-icon-open');
     const iconClose= document.getElementById('wa-icon-close');
 
+    const AUTO_OPEN_DELAY = 4000;
+    const AUTO_DISMISS_MS = 7000;
+
     let isOpen = false;
+    let autoCloseTimer = null;
+    let autoOpenTimer = null;
+    let autoOpenCancelled = false;
 
     const seen = sessionStorage.getItem('wa_seen');
     if (!seen) {
-      setTimeout(() => {
-        if (!isOpen) openTooltip();
-        sessionStorage.setItem('wa_seen', '1');
-      }, 4000);
+      autoOpenTimer = setTimeout(() => {
+        autoOpenTimer = null;
+        if (!isOpen && !autoOpenCancelled) {
+          openTooltip(true);
+          sessionStorage.setItem('wa_seen', '1');
+        }
+      }, AUTO_OPEN_DELAY);
     }
 
-    function openTooltip() {
+    function cancelPendingAutoOpen() {
+      autoOpenCancelled = true;
+      if (autoOpenTimer) {
+        clearTimeout(autoOpenTimer);
+        autoOpenTimer = null;
+      }
+    }
+
+    function openTooltip(autoDismiss) {
+      if (autoCloseTimer) {
+        clearTimeout(autoCloseTimer);
+        autoCloseTimer = null;
+      }
       isOpen = true;
       tooltip.classList.add('visible');
       wrapper.classList.add('open');
       iconOpen.style.display  = 'none';
       iconClose.style.display = 'block';
+
+      // The auto-opened promo must not linger over page controls.
+      if (autoDismiss) {
+        autoCloseTimer = setTimeout(closeTooltip, AUTO_DISMISS_MS);
+      }
     }
 
     function closeTooltip() {
+      if (autoCloseTimer) {
+        clearTimeout(autoCloseTimer);
+        autoCloseTimer = null;
+      }
       isOpen = false;
       tooltip.classList.remove('visible');
       wrapper.classList.remove('open');
@@ -83,7 +113,7 @@
       if (!isOpen && window.gtag) {
         window.gtag('event', 'whatsapp_start', { source: 'floating_button', type: 'whatsapp' });
       }
-      isOpen ? closeTooltip() : openTooltip();
+      isOpen ? closeTooltip() : openTooltip(false);
     });
 
     document.addEventListener('click', (e) => {
@@ -91,6 +121,16 @@
         closeTooltip();
       }
     });
+
+    // Close the popup (and skip pending auto-open) as soon as the user
+    // starts scrolling or interacting with the page.
+    window.addEventListener('scroll', () => {
+      cancelPendingAutoOpen();
+      if (isOpen) closeTooltip();
+    }, { passive: true });
+    window.addEventListener('touchstart', cancelPendingAutoOpen, { passive: true });
+    window.addEventListener('wheel', cancelPendingAutoOpen, { passive: true });
+    window.addEventListener('keydown', cancelPendingAutoOpen);
 
 })();
 </script>
