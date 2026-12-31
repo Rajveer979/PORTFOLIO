@@ -8,7 +8,7 @@ const education = [
     institution: 'ITM (SLS) Baroda University',
     degree: 'B-Tech (Information Technology)',
     years: 'Aug 2024 - Nov 2025',
-    details: 'CGPA: 9.72',
+    details: 'CGPA: 9.25',
   },
   {
     institution: 'Shri C C Shah Sarvajanik High School, Surat, Gujarat',
